@@ -1,0 +1,39 @@
+{
+  "usuarios": [
+    {
+      "usuario": "triagem",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "medico",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "atendimento",
+      "senha": "123",
+      "tipo": "atendimento"
+    }
+  ],
+  "pacientes": [],
+  "triagens": [],
+  "consultas": [
+    {
+      "id": 1781102702235,
+      "paciente": "",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-06-10T14:45:02.235Z"
+    },
+    {
+      "id": 1781102708291,
+      "paciente": "yyy",
+      "diagnostico": "yy5y",
+      "medicacao": "y5y4",
+      "obs": "ute5y",
+      "createdAt": "2026-06-10T14:45:08.291Z"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital System - Login</title>
+    <style>
+        /* ==========================================================================
+           FUNDO DA TELA (Clínica Premium de Alta Tecnologia)
+           ========================================================================== */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            
+            /* Um degradê moderno que simula a iluminação de uma clínica sofisticada */
+            background: radial-gradient(circle at top right, #eaf6f6, #dceef3), 
+                        linear-gradient(135deg, #e9f1f5 0%, #e0e9f0 100%);
+            
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center; /* Centraliza na horizontal */
+            align-items: center;     /* Centraliza na vertical */
+            -webkit-font-smoothing: antialiased;
+            color: #2c3e50;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efeito de luz azul-bebê ao fundo para dar profundidade e beleza */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 180, 216, 0.15);
+            border-radius: 50%;
+            filter: blur(80px);
+            top: 10%;
+            left: 15%;
+            z-index: 0;
+        }
+
+        /* ==========================================================================
+           CAIXA DE LOGIN (Efeito Vidro Fosco / Premium)
+           ========================================================================== */
+        .login-box {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.85); /* Fundo semi-transparente */
+            backdrop-filter: blur(10px); /* Efeito de vidro borrado */
+            -webkit-backdrop-filter: blur(10px);
+            
+            width: 100%;
+            max-width: 380px;
+            padding: 40px 35px;
+            border-radius: 16px; /* Bordas arredondadas modernas */
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            
+            /* Linha elegante com degradê médico no topo (Azul para o Verde Água) */
+            border-top: 6px solid transparent;
+            border-image: linear-gradient(to right, #0077b6, #00b4d8, #52b788) 1;
+            
+            /* Sombra suave e flutuante */
+            box-shadow: 0 15px 35px rgba(0, 119, 182, 0.08);
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* Título do Sistema */
+        .login-box h1 {
+            margin: 0 0 30px 0;
+            color: #0077b6; /* Azul medicinal */
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* ==========================================================================
+           INPUTS de Usuário e Senha (Design Clínico Limpo)
+           ========================================================================== */
+        .login-box input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            font-size: 15px;
+            border: 1.5px solid #d8e2dc;
+            border-radius: 8px;
+            background-color: rgba(248, 249, 250, 0.8);
+            box-sizing: border-box;
+            color: #2b2d42;
+            transition: all 0.3s ease;
+        }
+
+        /* Efeito tecnológico ao clicar nos campos */
+        .login-box input:focus {
+            outline: none;
+            border-color: #00b4d8;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.15);
+            transform: translateY(-1px);
+        }
+
+        /* ==========================================================================
+           BOTÃO DE ENTRAR (O toque final de destaque)
+           ========================================================================== */
+        .login-box button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-box button:hover {
+            background: linear-gradient(135deg, #005f73 0%, #0077b6 100%);
+            box-shadow: 0 6px 20px rgba(0, 119, 182, 0.4);
+            transform: translateY(-2px); /* Efeito flutuante ao passar o mouse */
+        }
+
+        .login-box button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <h1>Sistema Hospital</h1>
+
+        <input id="usuario" placeholder="Usuário">
+        <input id="senha" type="password" placeholder="Senha">
+
+        <button onclick="login()">Entrar</button>
+    </div>
+
+    <script>
+    function login () {
+        // Capturando os elementos corretamente
+        const usuarioInput = document.getElementById("usuario");
+        const senhaInput = document.getElementById("senha");
+
+        fetch("http://localhost:3000/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                usuario: usuarioInput.value,
+                senha: senhaInput.value
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+
+            if (data.erro) {
+                alert("Usuário ou senha inválidos");
+                return;
+            }
+
+            // Redirecionamentos baseados no tipo de usuário
+            if (data.tipo === "triagem") location.href = "triagem.html";
+            if (data.tipo === "medico") location.href = "medico.html";
+            if (data.tipo === "atendimento") location.href = "atendimento.html";
+
+        })
+        .catch(err => {
+            console.error("Erro na requisição:", err);
+            alert("Não foi possível conectar ao servidor do hospital.");
+        });
+    }
+    </script>
+
+</body>
+</html>

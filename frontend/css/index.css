@@ -1,0 +1,170 @@
+/* ==========================================================================
+   FUNDO DA TELA (Clínica Premium de Alta Tecnologia)
+   ========================================================================== */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    
+    /* Um degradê moderno e relaxante que simula a iluminação de uma clínica sofisticada */
+    background: radial-gradient(circle at top right, #eaf6f6, #dceef3), 
+                linear-gradient(135deg, #e9f1f5 0%, #e0e9f0 100%);
+    
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-font-smoothing: antialiased;
+    color: #2c3e50;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decoração de Fundo: Círculo luminoso para dar um ar de modernidade */
+body::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(0, 180, 216, 0.15);
+    border-radius: 50%;
+    filter: blur(80px);
+    top: 10%;
+    left: 15%;
+    z-index: 0;
+}
+
+/* ==========================================================================
+   O CARD DECORADO (Efeito Vidro Fosco / Premium)
+   ========================================================================== */
+.hospital-card {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.85); /* Fundo semi-transparente */
+    backdrop-filter: blur(10px); /* Efeito de vidro borrado */
+    -webkit-backdrop-filter: blur(10px);
+    
+    width: 100%;
+    max-width: 440px;
+    padding: 35px;
+    border-radius: 16px; /* Bordas mais arredondadas e amigáveis */
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    
+    /* Borda elegante com degradê médico (Azul para o Verde Água) */
+    border-top: 6px solid transparent;
+    border-image: linear-gradient(to right, #0077b6, #00b4d8, #52b788) 1;
+    
+    /* Sombra suave e flutuante */
+    box-shadow: 0 15px 35px rgba(0, 119, 182, 0.08);
+    box-sizing: border-box;
+}
+
+/* Cabeçalho Lindo e Alinhado */
+.card-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card-header h2 {
+    margin: 0;
+    color: #0077b6;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.card-header p {
+    margin: 6px 0 0 0;
+    color: #00b4d8;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   CAMPOS DE ENTRADA (Design Minimalista e Elegante)
+   ========================================================================== */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #495057;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border: 1.5px solid #d8e2dc;
+    border-radius: 8px;
+    background-color: rgba(248, 249, 250, 0.8);
+    box-sizing: border-box;
+    color: #2b2d42;
+    transition: all 0.3s ease;
+}
+
+/* Foco tecnológico ao clicar no campo */
+.form-control:focus {
+    outline: none;
+    border-color: #00b4d8;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.15);
+    transform: translateY(-1px); /* Discreto movimento para cima */
+}
+
+/* ==========================================================================
+   BOTÃO EM DEGRADÊ (O toque final de beleza)
+   ========================================================================== */
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    /* Degradê sofisticado do Azul Médico para o Azul Vivo */
+    background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #005f73 0%, #0077b6 100%);
+    box-shadow: 0 6px 20px rgba(0, 119, 182, 0.4);
+    transform: translateY(-2px); /* Efeito flutuante no botão */
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Elemento de Status / Selo de Segurança */
+.badge-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px;
+    background-color: rgba(82, 183, 136, 0.12); /* Verde menta hospitalar suave */
+    color: #2d6a4f;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 25px;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid rgba(82, 183, 136, 0.2);
+}

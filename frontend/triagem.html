@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/triagem.css">
+</head>
+<body>
+    <div class="conterne"> 
+        <h2> triagem Hospitalar</h2> 
+
+        <input id="nome" placeholder="Nome"> 
+
+        <section id="sintoma">
+            
+        <option value="">Selecione um sintoma</option>
+        <option value="febre">Febre</option>
+        <option value="dor_cabeca">Dor de cabeça</option>
+        <option value="tosse">Tosse</option>
+        <option value="falta_ar">Falta de ar</option>
+        <option value="dor_garganta">Dor de garganta</option>
+        <option value="cansaco">Cansaço</option>
+        <option value="calafrios">Calafrios</option>
+        <option value="dor_muscular">Dor muscular</option>
+        <option value="nausea">Náusea</option>
+        <option value="vomito">Vômito</option>
+        <option value="diarreia">Diarreia</option>
+        <option value="tontura">Tontura</option>
+        <option value="perda_apetite">Perda de apetite</option>
+        <option value="dor_peito">Dor no peito</option>
+        <option value="congestao_nasal">Congestão nasal</option>
+        <option value="espirros">Espirros</option>
+        <option value="fraqueza">Fraqueza</option>
+        <option value="infeccao_pele">Infecção na pele</option>
+        <option value="febre_alta">Febre alta</option>
+        <option value="suor_excessivo">Suor excessivo</option> 
+
+        </section> 
+
+        <input
+        id="tempo" 
+        stepe="number" 
+        placeholder="temperatura" 
+        />  
+
+        <input 
+        id="alergia" 
+        placeholder="Alergias" 
+        /> 
+
+        <textarea 
+        id="abeservacao" 
+        placeholder="Observacao" 
+
+       ></textarea> 
+
+       <div id="resultado"></div> 
+
+       <button onclick="salvar()">
+        salvar triagem</button>
+         
+    </div> 
+
+    <script> 
+        function classificarRisco(sintema , temperatura) {
+
+            const vermelhos = [ 
+                "infarto", 
+                "avc", 
+                "convulso", 
+                "hemorragia", 
+                "falte_ar_grave", 
+            ]; 
+
+            const amarelos = [ 
+                "febre", 
+                "vomito", 
+                "diarreia", 
+                "falta_ar_moderada"
+            ]; 
+             
+            
+            if (temperatura >=39){
+                return "vermelho";
+            }
+            if(vermelhos.includes(sintomas)) {
+                return "vermelho";
+            }  
+
+            if (amarelos.includes(sintomas)){
+                return "amarelo"; 
+
+            } 
+
+            return "verde";
+
+        }  
+function salvar(){
+
+        const nome = document.getElementById("nome").value;
+
+        const sintoma = document.getElementById("sintoma").value;
+        
+        const temperatura =  Number(document.getElementById("temp").value);
+        
+        const alergias = document.getElementById("alergias").value;
+
+
+        const observação = document.getElementById("observação").value;
+
+         const risco = classificarRisco(sintoma, temperatura);
+             fetch("http://localhost:3000/triagem",{
+                method: "POST",
+
+                headers:{
+                    "content-Type": "aplication/json"
+                },
+
+                body: JSON.stringify({
+                    nome,
+                    sintoma, 
+                    temperatura, 
+                    alergia, 
+                    observacao, 
+                    risco,
+                })
+             })
+
+             .then(r => r.json()) 
+
+             .then(data => {
+
+                const resultado = 
+                document.getElementById("resulta");     
+             
+                resultado.getElementsByClassName("resultado"); 
+
+                resultado.classList = risco; 
+
+                resultado.innerHTML = 
+                "Classificação:" +  
+                risco.toUpperCase(); 
+
+                alert("triagem salva"); 
+            });
+    }
+    </script>
+</body>
+</html>
